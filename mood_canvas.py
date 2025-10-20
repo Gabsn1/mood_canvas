@@ -8,6 +8,14 @@ sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
     scope="user-read-recently-played"
 ))
 
-results = sp.current_user_recently_played(limit=5)
-for track in results['items']:
-    print(track['track']['name'], "-", track['track']['artists'][0]['name'])
+results = sp.current_user_recently_played(limit=20)
+track_names = [item['track']['name'] for item in results['items']]
+print(track_names)
+
+#features = sp.audio_features(track_ids)
+#print(features)
+
+# -------------
+# ChatGPT
+# -------------
+
