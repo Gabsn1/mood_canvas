@@ -1,5 +1,6 @@
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
+import gui
 
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
     client_id="a47955b7fb054d958d7ff6d99d109c52",
@@ -8,14 +9,15 @@ sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
     scope="user-read-recently-played"
 ))
 
-results = sp.current_user_recently_played(limit=20)
-track_names = [item['track']['name'] for item in results['items']]
-print(track_names)
+results = sp.current_user_recently_played(limit=30)
+# print(results)
+track_names = [item["track"]["name"] for item in results["items"]]
+# print(track_names)
 
-#features = sp.audio_features(track_ids)
-#print(features)
+track_images = [item["track"]["album"]["images"][0]["url"] for item in results["items"]]
 
-# -------------
-# ChatGPT
-# -------------
+track_url = [item["track"]["external_urls"]["spotify"] for item in results["items"]]
 
+track_artist = [item["track"]["artists"][0]["name"] for item in results["items"]]
+
+gui.show_tracks(track_names,track_images, track_url, track_artist)
